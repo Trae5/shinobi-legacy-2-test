@@ -57,6 +57,7 @@ function grant(prof){
     if(i >= 0){ s[i] = "shadowclone"; touched = true; }
   }
   if(!touched) return;
+  console.log("[clones] granted shadow clone");
 }
 
 /* ---------- model ---------- */
@@ -350,12 +351,13 @@ function attach(){
   const g = window.SL && window.SL.game;
   if(g && g.scene && g.playing && !S.attached){
     S.attached = true; S.game = g;
-    harvest(g);
+    try{ harvest(g); }catch(e){ console.warn("[clones] harvest fail", e && e.message); }
     lastT = performance.now();
     requestAnimationFrame(tick);
+    console.log("[clones] attached");
     return;
   }
-  if(S.tries++ < 120) S.timer = setTimeout(attach, 500);
+  S.timer = setTimeout(attach, 500);   // keep waiting: menus can eat minutes, never give up
 }
 
 export const boot = attach;
