@@ -8,6 +8,7 @@
    beyond the unlock flag + jutsu slot assignment.
    ============================================================ */
 import { toast } from "./phase1.js?v=p1135";
+console.log("[clones] module up");
 
 const CLONE_CHAKRA = 18;
 const CAP_BASIC = 10;
